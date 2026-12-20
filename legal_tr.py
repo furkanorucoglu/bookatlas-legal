@@ -25,6 +25,21 @@ RECIPIENTS_TABLE = """
 </div>
 """
 
+PUSH_RECIPIENTS_TABLE = """
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Alıcı</th><th>Ülke</th><th>Veri</th><th>Amaç</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Google LLC (Firebase Cloud Messaging)</td><td>ABD ve Google'ın sunucu bulundurduğu diğer ülkeler</td><td>Cihaz belirteci, Firebase kurulum kimliği, teknik cihaz/uygulama bilgisi, IP adresi, bildirim içeriği</td><td>Bildirimin iletilmesi</td></tr>
+    <tr><td>Apple Inc. (APNs)</td><td>ABD ve diğer ülkeler</td><td>Cihaz belirteci, bildirim içeriği</td><td>iPhone’a iletim</td></tr>
+    <tr><td>Supabase Inc.</td><td>{{SUPABASE_REGION}}</td><td>Cihaz belirteci, cihaz platformu, dil tercihi, bildirim izni durumu, rıza kayıtları, gönderim kayıtları</td><td>Belirtecin ve kayıtların saklanması, gönderim</td></tr>
+  </tbody>
+</table>
+</div>
+"""
+
 RIGHTS_LIST = """
 <ul>
   <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme,</li>
@@ -70,6 +85,7 @@ PAGES["aydinlatma-metni-uyeler"] = {
   <li><strong>Abonelik bilgileri:</strong> premium üyelik durumu, plan türü, satın alınan ürün, satın almanın yapıldığı mağaza, başlangıç ve bitiş tarihleri. Ödeme kartı bilgileriniz tarafımızca işlenmez; ödemeler App Store veya Google Play üzerinden alınır.</li>
   <li><strong>Hukuki işlem bilgileri:</strong> kullanıcı sözleşmesini, bu aydınlatma metnini ve açık rıza beyanını onayladığınız zaman ve metin sürümü ile 13 yaşını doldurduğunuza ilişkin beyanınız.</li>
   <li><strong>İşlem güvenliği bilgileri:</strong> IP adresi, oturum ve erişim kayıtları, yapay zekâ ve arama özelliklerinin günlük kullanım sayıları.</li>
+  <li><strong>Bildirim bilgileri</strong> (yalnız pazarlama bildirimine rıza verirseniz): cihaz belirteci, Firebase kurulum kimliği, teknik cihaz/uygulama bilgisi, IP adresi, cihaz platformu, dil tercihi, telefonda bildirim izninin açık olup olmadığı, bildirim içeriği, rıza verme ve geri alma zamanı ile metin sürümü, size bildirim gönderildiğine ilişkin kayıt.</li>
   <li><strong>Tercih bilgileri:</strong> dil tercihiniz ve uygulama ayarlarınız. Bu bilgiler oturum bilginizle birlikte cihazınızda yerel olarak saklanır.</li>
 </ul>
 <div class="box">
@@ -87,9 +103,10 @@ PAGES["aydinlatma-metni-uyeler"] = {
   <li>Hizmetin kötüye kullanımının önlenmesi, günlük kullanım sınırlarının uygulanması ve bilgi güvenliğinin sağlanması,</li>
   <li>Talep, öneri ve şikâyetlerinizin yanıtlanması,</li>
   <li>Hataların giderilmesi ve hizmetin geliştirilmesi,</li>
-  <li>Mevzuattan doğan yükümlülüklerin yerine getirilmesi ve yetkili kurumlara bilgi verilmesi.</li>
+  <li>Mevzuattan doğan yükümlülüklerin yerine getirilmesi ve yetkili kurumlara bilgi verilmesi,</li>
+  <li>Açık rızanız varsa yenilik ve öneri bildirimlerinin gönderilmesi ve rızanızın ispatlanması.</li>
 </ul>
-<p>Kişisel verileriniz reklam hedeflemesi veya üçüncü taraflara pazarlama amacıyla kullanılmaz ve satılmaz.</p>
+<p>Kişisel verileriniz satılmaz, reklam hedeflemesi için veya üçüncü tarafların pazarlaması amacıyla kullanılmaz. BookAtlas'ın kendi yenilik ve öneri bildirimleri yalnız açık rızanızla gönderilir.</p>
 
 <h2>3. Toplama yöntemi ve hukuki sebepler</h2>
 <p>Kişisel verileriniz; Uygulama’ya kayıt olurken ve Uygulama’yı kullanırken girdiğiniz bilgiler, Uygulama’daki oturum ve işlem kayıtlarınız ile bize gönderdiğiniz e-postalar aracılığıyla elektronik ortamda toplanır.</p>
@@ -102,6 +119,7 @@ PAGES["aydinlatma-metni-uyeler"] = {
     <tr><td>Yetkili kurumlara bilgi verilmesi, yasal saklama yükümlülükleri</td><td>Kanunlarda açıkça öngörülmesi ve hukuki yükümlülüğün yerine getirilmesi (Kanun m. 5/2-a ve 5/2-ç)</td></tr>
     <tr><td>Talep ve şikâyetlerin yanıtlanması, hakların korunması</td><td>Bir hakkın tesisi, kullanılması veya korunması (Kanun m. 5/2-e)</td></tr>
     <tr><td>Kişisel verilerin yurt dışındaki hizmet sağlayıcılara aktarılması</td><td>Kanun m. 9 kapsamında açık rızanız (bkz. <a href="acik-riza-beyani.html">Açık Rıza Beyanı</a>)</td></tr>
+    <tr><td>Pazarlama bildirimi gönderilmesi ve ilgili yurt dışı aktarım</td><td>Açık rızanız (Kanun m. 5/1 ve 9; bkz. <a href="bildirim-acik-riza-beyani.html">Bildirim Açık Rıza Beyanı</a>)</td></tr>
   </tbody>
 </table>
 </div>
@@ -109,14 +127,17 @@ PAGES["aydinlatma-metni-uyeler"] = {
 <h2>4. Kişisel verilerin aktarılması</h2>
 <p>Kişisel verileriniz, Kanun’un 8. ve 9. maddelerine uygun olarak ve yalnızca hizmetin sunulması için gerekli olduğu ölçüde aşağıdaki hizmet sağlayıcılara aktarılır. Bu sağlayıcıların sunucuları yurt dışında bulunmaktadır.</p>
 """ + RECIPIENTS_TABLE + """
+<p>Pazarlama bildirimine rıza vermeniz hâlinde ayrıca:</p>
+""" + PUSH_RECIPIENTS_TABLE + """
 <p>Kişisel verileriniz ayrıca, hukuken yetkili kamu kurum ve kuruluşlarının usulüne uygun talepleri hâlinde bu kurumlarla paylaşılabilir.</p>
 
 <h2>5. Saklama süresi</h2>
 <p>Kişisel verileriniz üyeliğiniz devam ettiği sürece veya silme talebinize kadar saklanır. Erişim ve işlem kayıtları (loglar) en fazla 12 ay saklanır. Hesabınızı sildiğinizde hesap bilgileriniz, kitap kayıtlarınız, okuma listeniz, hedefleriniz, öneri geçmişiniz ve profil fotoğrafınız silinir. Mevzuat gereği saklanması zorunlu olan veya bir uyuşmazlık hâlinde ispat için gerekli olan kayıtlar, ilgili yasal süre boyunca saklanır ve sürenin sonunda silinir, yok edilir veya anonim hâle getirilir.</p>
+<p>Cihaz belirteci; rızanızı geri aldığınızda, çıkış yaptığınızda, hesabınızı sildiğinizde veya belirteç geçersiz olduğunda, ayrıca 60 gün kullanılmazsa silinir. Rızanız sürdükçe, telefonda bildirim izni kapalı olsa da belirteç bu bilgiyle birlikte saklanır. Cihazınız o sırada çevrimdışıysa silme, bağlantı kurulup uygulama yeniden açıldığında tamamlanır. Gönderim kayıtları 90 gün, rıza kayıtları üyeliğiniz süresince saklanır. Google ve Apple’daki kayıtlar kendi saklama sürelerine tabidir.</p>
 <p>Hesabınızı nasıl sileceğiniz <a href="hesap-silme.html">Hesap Silme</a> sayfasında açıklanmıştır.</p>
 
 <h2>6. Çocuklar</h2>
-<p>BookAtlas 13 yaşından küçüklere yönelik değildir; hesap oluşturmak için 13 yaşını doldurmuş olmak gerekir ve bu beyan kayıt sırasında alınıp saklanır. 18 yaşından küçükseniz uygulamayı veli veya vasinizin onayıyla kullanabilirsiniz. 13 yaşından küçük bir çocuğun hesap oluşturduğunu düşünüyorsanız {{EMAIL}} adresine yazın; hesabı sileriz.</p>
+<p>BookAtlas 13 yaşından küçüklere yönelik değildir; hesap oluşturmak için 13 yaşını doldurmuş olmak gerekir ve bu beyan kayıt sırasında alınıp saklanır. 18 yaşından küçükseniz uygulamayı veli veya vasinizin onayıyla kullanabilirsiniz. Pazarlama bildirimleri yalnız 18 yaş ve üzerindekilere sunulur. 13 yaşından küçük bir çocuğun hesap oluşturduğunu düşünüyorsanız {{EMAIL}} adresine yazın; hesabı sileriz.</p>
 
 <h2>7. Veri güvenliği tedbirleri</h2>
 <ul>
@@ -204,6 +225,24 @@ PAGES["acik-riza-beyani"] = {
   <li>Kanun’un 11. maddesi kapsamındaki haklarımı Aydınlatma Metni’nde açıklanan şekilde kullanabileceğimi</li>
 </ul>
 <p>biliyorum.</p>
+""",
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+PAGES["bildirim-acik-riza-beyani"] = {
+    "title": "Bildirim Açık Rıza Beyanı",
+    "h1": "Bildirim Açık Rıza Beyanı",
+    "description": "BookAtlas yenilik ve öneri bildirimlerine ilişkin isteğe bağlı açık rıza beyanı.",
+    "body": """
+<p><a href="aydinlatma-metni-uyeler.html">Aydınlatma Metni</a>’ni okudum.</p>
+<div class="box">
+  <p>6698 sayılı Kanun’un 5/1. maddesi uyarınca; {{CONTROLLER}} tarafından bana uygulama içi anlık bildirim (push) yoluyla yenilik, öneri ve tanıtım bildirimleri gönderilmesine ve bu amaçla cihaz belirtecim, Firebase kurulum kimliğim, cihaz platformum, dil tercihim ve telefonumda bildirim izninin açık olup olmadığı bilgisinin veri sorumlusu {{CONTROLLER}} tarafından işlenmesine; 9. maddesi kapsamında bu verilerin, teknik cihaz/uygulama bilgimin, IP adresimin, bildirim içeriğinin ve rıza ile gönderim kayıtlarımın, aşağıdaki tabloda sayılan Google, Apple ve Supabase’e yurt dışına aktarılmasına açık rıza veriyorum.</p>
+</div>
+""" + PUSH_RECIPIENTS_TABLE + """
+<p>18 yaşından büyüğüm.</p>
+<p>Onayın isteğe bağlı olduğunu, vermemem veya geri almam hâlinde üyeliğimin ve hizmetin etkilenmeyeceğini, aktarım yapılan ülkelerde Türkiye’dekine eşdeğer koruma bulunmayabileceğini biliyorum.</p>
+<p>Onayımı ve rızamı dilediğim zaman, ücretsiz ve gerekçe göstermeden, Profil ekranındaki anahtardan veya {{EMAIL}} adresine yazarak ileriye dönük geri alabilirim.</p>
+<p>Kanun’un 11. maddesindeki haklarım ve başvuru yolu <a href="aydinlatma-metni-uyeler.html">Aydınlatma Metni</a>’nde açıklanmıştır.</p>
 """,
 }
 
@@ -325,8 +364,10 @@ PAGES["hesap-silme"] = {
   <li>Okuma listeniz ve okuma hedefleriniz,</li>
   <li>Yapay zekâ kitap ve film öneri geçmişiniz,</li>
   <li>İstatistik ve paylaşım kayıtlarınız,</li>
-  <li>Premium üyelik kaydınız.</li>
+  <li>Premium üyelik kaydınız,</li>
+  <li>Bildirim belirteciniz, bildirim rıza kayıtlarınız ve size ait gönderim kayıtları.</li>
 </ul>
+<p>Yalnız bildirimleri kapatmak için hesabınızı silmeniz gerekmez; Profil’den kapatabilirsiniz.</p>
 <p>Silme işlemi geri alınamaz. Verilerin yedekleme sistemlerinden tamamen kaldırılması en fazla 30 gün sürebilir. Mevzuat gereği saklanması zorunlu olan kayıtlar, ilgili yasal süre boyunca saklanmaya devam edebilir. Aynı e-posta adresiyle yeniden hesap oluşturabilirsiniz; ancak eski verilerinize erişemezsiniz.</p>
 
 <div class="box">
@@ -342,5 +383,6 @@ NAV = [
     ("aydinlatma-metni-uyeler", "Aydınlatma Metni (Üyeler)"),
     ("aydinlatma-metni-misafirler", "Aydınlatma Metni (Misafirler)"),
     ("acik-riza-beyani", "Açık Rıza Beyanı"),
+    ("bildirim-acik-riza-beyani", "Bildirim Açık Rıza Beyanı"),
     ("hesap-silme", "Hesap Silme"),
 ]

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = {
     # Hukuki metinler bir hukukçu tarafından onaylanana kadar True kalmalı:
     # sayfaların üstünde "taslak" şeridi gösterir.
-    "draft": False,
+    "draft": True,
     # Veri sorumlusu (şirket unvanı ya da şahıs adı) ve tebligat adresi.
     "controller": "Furkan Oruçoğlu",
     # Tebligat adresi isteğe bağlıdır; boş bırakılırsa metinlerde adres satırı
@@ -50,8 +50,8 @@ CONFIG = {
     # İstanbul yetkisi mevcut Kullanım Koşulları'ndan alınmıştır.
     "court_tr": "İstanbul Mahkemeleri ve İcra Daireleri",
     "court_en": "the courts and enforcement offices of Istanbul",
-    "updated_tr": "17.11.2026",
-    "updated_en": "17 November 2026",
+    "updated_tr": "20.12.2026",
+    "updated_en": "20 December 2026",
 }
 
 # Sitenin kök adresi: canonical, hreflang, Open Graph ve site haritası için.
@@ -235,6 +235,7 @@ FOOTER_LEGAL = {
         ("terms_of_use.html", "Terms of Use"),
         ("privacy_policy.html", "Privacy Policy"),
         ("account_deletion.html", "Account Deletion"),
+        ("notification_consent.html", "Notification Consent"),
         ("tr/aydinlatma-metni-uyeler.html", '<span lang="tr">KVKK Aydınlatma Metni</span>'),
     ],
     "tr": [
@@ -242,6 +243,7 @@ FOOTER_LEGAL = {
         ("tr/aydinlatma-metni-uyeler.html", "Üyelere İlişkin Aydınlatma Metni"),
         ("tr/aydinlatma-metni-misafirler.html", "Misafirlere İlişkin Aydınlatma Metni"),
         ("tr/acik-riza-beyani.html", "Açık Rıza Beyanı"),
+        ("tr/bildirim-acik-riza-beyani.html", "Bildirim Açık Rıza Beyanı"),
         ("tr/hesap-silme.html", "Hesap Silme"),
     ],
 }
@@ -810,6 +812,7 @@ TR_TO_EN = {
     "aydinlatma-metni-uyeler": "privacy_policy.html",
     "hesap-silme": "account_deletion.html",
     "acik-riza-beyani": "explicit_consent.html",
+    "bildirim-acik-riza-beyani": "notification_consent.html",
 }
 
 

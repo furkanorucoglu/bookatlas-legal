@@ -24,6 +24,21 @@ RECIPIENTS_TABLE = """
 </div>
 """
 
+PUSH_RECIPIENTS_TABLE = """
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Recipient</th><th>Country</th><th>Data</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Google LLC (Firebase Cloud Messaging)</td><td>USA and other countries where Google operates servers</td><td>Device token, Firebase installation ID, technical device/app information, IP address, notification content</td><td>Delivering the notification</td></tr>
+    <tr><td>Apple Inc. (APNs)</td><td>USA and other countries</td><td>Device token, notification content</td><td>Delivery to iPhone</td></tr>
+    <tr><td>Supabase Inc.</td><td>{{SUPABASE_REGION_EN}}</td><td>Device token, device platform, language, notification permission status, consent records, sending records</td><td>Storing the token and records; sending</td></tr>
+  </tbody>
+</table>
+</div>
+"""
+
 CONTACT = """
 <div class="box">
   <p><strong>Data controller:</strong> {{CONTROLLER}}<br>
@@ -55,6 +70,7 @@ PAGES["privacy_policy"] = {
   <li><strong>Subscription:</strong> Premium status, plan, purchased product, store, start and end dates. We never receive your payment card details; payments are taken by the App Store or Google Play.</li>
   <li><strong>Legal records:</strong> when you accepted the Terms of Use, this Privacy Policy and the Explicit Consent Statement, which version you accepted, and your confirmation that you are at least 13.</li>
   <li><strong>Security:</strong> IP address, session and access logs, and daily usage counts for the AI and search features.</li>
+  <li><strong>Notification data</strong> (only if you consent to promotional notifications): device token, Firebase installation ID, technical device/app information, IP address, device platform, language, whether notifications are allowed on your phone, notification content, time and text version of your consent and withdrawal, and records that a notification was sent to you.</li>
   <li><strong>Preferences:</strong> your language preference and app settings, which are stored locally on your device together with your session.</li>
 </ul>
 <p>The App does not request location permission; you type the country and city yourself. The camera is used only to scan a book barcode or, if you choose, take a profile photo. The photo library is used only to pick a profile photo.</p>
@@ -71,8 +87,9 @@ PAGES["privacy_policy"] = {
   <li>To answer your requests and complaints.</li>
   <li>To fix bugs and improve the service.</li>
   <li>To comply with legal obligations.</li>
+  <li>If you have consented, to send news and suggestions as notifications and keep proof of your consent.</li>
 </ul>
-<p>We do not use your data for advertising or sell it to third parties.</p>
+<p>We do not sell your data or use it for ad targeting or for third parties' marketing. BookAtlas's own news and suggestion notifications are sent only with your explicit consent.</p>
 
 <h2>3. Legal bases</h2>
 <ul>
@@ -80,11 +97,14 @@ PAGES["privacy_policy"] = {
   <li><strong>Legitimate interests:</strong> preventing abuse, security, fixing bugs and improving the service.</li>
   <li><strong>Legal obligation:</strong> responding to lawful requests from authorities and meeting retention duties.</li>
   <li><strong>Consent:</strong> the transfer of your data to service providers outside Türkiye, as described in the <a href="explicit_consent.html">Explicit Consent Statement</a>.</li>
+  <li><strong>Explicit consent (Law Art. 5/1 and 9):</strong> promotional notifications and the related international transfer, as described in the <a href="notification_consent.html">Notification Consent Statement</a>.</li>
 </ul>
 
 <h2>4. Who we share it with</h2>
 <p>We share personal data only with the service providers that are needed to run the App. Their servers are located outside Türkiye and, for some users, outside their own country.</p>
 """ + RECIPIENTS_TABLE + """
+<p>If you consent to promotional notifications, also:</p>
+""" + PUSH_RECIPIENTS_TABLE + """
 <p>We may also disclose data to public authorities when we are legally required to do so.</p>
 
 <h2>5. AI recommendations</h2>
@@ -92,6 +112,7 @@ PAGES["privacy_policy"] = {
 
 <h2>6. How long we keep it</h2>
 <p>We keep your data for as long as your account exists or until you ask us to delete it. Access and activity logs are kept for no more than 12 months. When you delete your account, your account details, book entries, reading list, goals, recommendation history and profile photo are deleted. Records we are legally required to keep, or that are needed to establish or defend a legal claim, are kept for the relevant statutory period and then deleted or anonymised. See <a href="account_deletion.html">Account Deletion</a>.</p>
+<p>The device token is deleted when you withdraw consent, sign out, delete your account or the token becomes invalid, or after 60 days without use. While your consent stands, the token is kept, together with that status, even if notifications are turned off on your phone. If your device is offline at that moment, deletion completes once it is back online and the App is opened again. Sending records are kept for 90 days and consent records for as long as you are a member. Records held by Google and Apple are subject to their own retention periods.</p>
 
 <h2>7. Security</h2>
 <ul>
@@ -103,6 +124,7 @@ PAGES["privacy_policy"] = {
 </ul>
 
 <h2>8. Children</h2>
+<p>Promotional notifications are offered only to people aged 18 and over.</p>
 <p>BookAtlas is not directed at children under 13, and you must be at least 13 to create an account. If you are under 18, you may use the App only with the consent of a parent or guardian. If you believe a child under 13 has created an account, contact us and we will delete it.</p>
 
 <h2>9. Your rights</h2>
@@ -235,14 +257,35 @@ PAGES["account_deletion"] = {
   <li>your reading list and reading goals;</li>
   <li>your AI book and movie recommendation history;</li>
   <li>your statistics and sharing records;</li>
-  <li>your Premium membership record.</li>
+  <li>your Premium membership record;</li>
+  <li>your notification token, notification consent records and records of notifications sent to you.</li>
 </ul>
+<p>You do not need to delete your account to stop notifications; turn them off in Profile.</p>
 <p>Deletion cannot be undone. Removing data completely from backup systems can take up to 30 days. Records we are legally required to keep may be retained for the relevant statutory period. You can create a new account with the same email address, but you will not have access to your old data.</p>
 
 <div class="box">
   <p><strong>If you have an active subscription:</strong> deleting your account does not cancel your store subscription. To avoid further charges, cancel it in your App Store or Google Play account settings before deleting your account.</p>
   <p><strong>If you want to keep your records:</strong> before deleting, use the export button on the Statistics page to download your book entries as a CSV file.</p>
 </div>
+""",
+}
+
+PAGES["notification_consent"] = {
+    "title": "Notification Consent Statement",
+    "h1": "Notification Consent Statement",
+    "description": "Optional consent to BookAtlas news and suggestion notifications.",
+    "tr": "tr/bildirim-acik-riza-beyani.html",
+    "body": """
+<p>I have read the <a href="privacy_policy.html">Privacy Policy</a>.</p>
+<div class="box">
+  <p>Under Article 5/1 of Law No. 6698, I explicitly consent to receiving news, suggestion and promotional notifications from {{CONTROLLER}} by in-app push notification, and to the data controller {{CONTROLLER}} processing my device token, Firebase installation ID, device platform, language preference and whether notifications are allowed on my phone for this purpose; and, under Article 9, to the transfer of this data, technical device/app information, my IP address, the notification content and my consent and sending records abroad to Google, Apple and Supabase, as listed in the table below.</p>
+</div>
+""" + PUSH_RECIPIENTS_TABLE + """
+<p>I am 18 or older.</p>
+<p>I understand that this approval is optional, that refusing or withdrawing it does not affect my membership or the service, and that the countries the data is transferred to may not offer protection equivalent to that in Türkiye.</p>
+<p>I can withdraw my approval and consent for the future at any time, free of charge and without giving a reason, using the switch in the Profile screen or by writing to {{EMAIL}}.</p>
+<p>My rights under Article 11 of the Law and how to apply are explained in the <a href="privacy_policy.html">Privacy Policy</a>.</p>
+<p>This statement is a translation. The <a href="tr/bildirim-acik-riza-beyani.html">Turkish version</a> prevails if the two differ.</p>
 """,
 }
 
@@ -275,5 +318,6 @@ NAV = [
     ("terms_of_use", "Terms of Use"),
     ("privacy_policy", "Privacy Policy"),
     ("explicit_consent", "Explicit Consent"),
+    ("notification_consent", "Notification Consent"),
     ("account_deletion", "Account Deletion"),
 ]

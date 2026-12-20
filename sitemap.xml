@@ -41,6 +41,16 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/hesap-silme.html"/>
   </url>
   <url>
+    <loc>https://bookatlas.info/notification_consent.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/notification_consent.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/bildirim-acik-riza-beyani.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/tr/bildirim-acik-riza-beyani.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/notification_consent.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/bildirim-acik-riza-beyani.html"/>
+  </url>
+  <url>
     <loc>https://bookatlas.info/explicit_consent.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/explicit_consent.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/acik-riza-beyani.html"/>
