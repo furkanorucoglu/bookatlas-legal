@@ -12,6 +12,7 @@ işaretli yer tutucu olarak görünür; bunlar doldurulmadan site yayımlanmamal
 from __future__ import annotations
 
 import html
+import json
 from pathlib import Path
 
 import legal_en
@@ -35,8 +36,9 @@ CONFIG = {
     # kendi ülkesinin mağazasına yönlendirir.
     "app_store_url": "https://apps.apple.com/app/bookatlas/id6760548958",
     "app_store_url_tr": "https://apps.apple.com/tr/app/bookatlas/id6760548958?l=tr",
-    # Uygulama henüz Google Play'de değil: boş kaldıkça "Yakında" rozeti görünür.
-    "google_play_url": "",
+    # Google Play'de 13.12.2026'dan beri yayında. Boş bırakılırsa "Yakında" rozeti görünür.
+    "google_play_url": "https://play.google.com/store/apps/details?id=com.mycompany.bookatlas",
+    "google_play_url_tr": "https://play.google.com/store/apps/details?id=com.mycompany.bookatlas&hl=tr",
     "instagram_url": "https://www.instagram.com/bookatlasapp/",
     "tiktok_url": "https://www.tiktok.com/@bookatlasapp",
     # Supabase projesinin bulunduğu ülke (Supabase paneli > Project Settings).
@@ -51,6 +53,9 @@ CONFIG = {
     "updated_tr": "17.11.2026",
     "updated_en": "17 November 2026",
 }
+
+# Sitenin kök adresi: canonical, hreflang, Open Graph ve site haritası için.
+SITE = "https://bookatlas.info/"
 
 
 def todo(label: str) -> str:
@@ -154,7 +159,7 @@ def map_svg() -> str:
         for start, end in spans:
             for col in range(start, end + 1):
                 if (row, col) in selected:
-                    fill_color, opacity = "#e8c66a", "1"
+                    fill_color, opacity = "#D4A853", "1"
                 elif (row, col) in read:
                     fill_color, opacity = "#8dc29e", "1"
                 else:
@@ -189,6 +194,11 @@ STRINGS = {
         "other_lang": "TR",
         "other_lang_label": "Türkçe",
         "instagram": "Instagram",
+        "get_app": "Get the app",
+        "get_app_short": "Get app",
+        "not_found_h1": "Page not found",
+        "not_found_p": "The page you were looking for does not exist or has moved.",
+        "not_found_home": "Go to the home page",
     },
     "tr": {
         "skip": "İçeriğe geç",
@@ -206,7 +216,18 @@ STRINGS = {
         "other_lang": "EN",
         "other_lang_label": "English",
         "instagram": "Instagram",
+        "get_app": "Uygulamayı indir",
+        "get_app_short": "İndir",
+        "not_found_h1": "Sayfa bulunamadı",
+        "not_found_p": "Aradığın sayfa yok ya da taşındı.",
+        "not_found_home": "Ana sayfaya dön",
     },
+}
+
+# Open Graph görseli ve dil kodu (assets/og-*.png, 1200×630).
+OG = {
+    "en": {"image": "assets/og-en.png", "locale": "en_US", "alt": "BookAtlas: Read the world, one country at a time."},
+    "tr": {"image": "assets/og-tr.png", "locale": "tr_TR", "alt": "BookAtlas: Dünyayı ülke ülke oku."},
 }
 
 FOOTER_LEGAL = {
@@ -214,7 +235,7 @@ FOOTER_LEGAL = {
         ("terms_of_use.html", "Terms of Use"),
         ("privacy_policy.html", "Privacy Policy"),
         ("account_deletion.html", "Account Deletion"),
-        ("tr/aydinlatma-metni-uyeler.html", "KVKK Aydınlatma Metni"),
+        ("tr/aydinlatma-metni-uyeler.html", '<span lang="tr">KVKK Aydınlatma Metni</span>'),
     ],
     "tr": [
         ("tr/kullanici-sozlesmesi.html", "Kullanıcı Sözleşmesi"),
@@ -226,11 +247,33 @@ FOOTER_LEGAL = {
 }
 
 
+def page_url(path: str) -> str:
+    """Kök adrese göre tam adres; index.html dizin adresine kısalır."""
+    if path.endswith("index.html"):
+        path = path[: -len("index.html")]
+    return SITE + path
+
+
+def alternates(en_path: str | None, tr_path: str | None) -> str:
+    """Aynı sayfanın İngilizce ve Türkçe karşılıkları (hreflang, tam adres)."""
+    links = []
+    if en_path:
+        links.append(f'<link rel="alternate" hreflang="en" href="{page_url(en_path)}">')
+    if tr_path:
+        links.append(f'<link rel="alternate" hreflang="tr" href="{page_url(tr_path)}">')
+    if en_path and tr_path:
+        links.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(en_path)}">')
+    return "\n".join(links) + ("\n" if links else "")
+
+
 def layout(*, lang, path, title, description, main, other_lang_href, home_sections=True,
-           head_extra="", show_draft=False):
-    """path: sitenin köküne göre dosya yolu (ör. "tr/index.html")."""
+           head_extra="", show_draft=False, absolute_base=False, indexable=True):
+    """path: sitenin köküne göre dosya yolu (ör. "tr/index.html").
+
+    absolute_base: 404 sayfası her adreste açılabildiği için bağlantıları kökten verir.
+    """
     s = STRINGS[lang]
-    base = "../" * path.count("/")
+    base = "/" if absolute_base else "../" * path.count("/")
     home = base + ("tr/" if lang == "tr" else "")
     home_href = home or "./"
     anchors = home_href if not home_sections else ""
@@ -252,6 +295,13 @@ def layout(*, lang, path, title, description, main, other_lang_href, home_sectio
     if tiktok:
         instagram_item += f'<li><a href="{html.escape(tiktok)}" rel="noopener">TikTok</a></li>'
     draft = f'<div class="draft"><div class="wrap">{s["draft"]}</div></div>' if show_draft else ""
+    og = OG[lang]
+    other = OG["tr" if lang == "en" else "en"]
+    url = page_url(path)
+    seo = (
+        f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n'
+        if indexable else '<meta name="robots" content="noindex">\n'
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -260,12 +310,20 @@ def layout(*, lang, path, title, description, main, other_lang_href, home_sectio
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
+{seo}<meta property="og:site_name" content="BookAtlas">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{base}assets/logo.png">
+<meta property="og:locale" content="{og["locale"]}">
+<meta property="og:locale:alternate" content="{other["locale"]}">
+<meta property="og:image" content="{SITE}{og["image"]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(og["alt"])}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#014421">
-<link rel="icon" href="{base}assets/icon.png">
+<link rel="icon" href="{base}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/site.css">
 {head_extra}</head>
 <body>
@@ -273,10 +331,11 @@ def layout(*, lang, path, title, description, main, other_lang_href, home_sectio
 {draft}
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="{home_href}"><img src="{base}assets/icon.png" alt="" width="36" height="36"><span>Book<b>Atlas</b></span></a>
+    <a class="brand" href="{home_href}"><img src="{base}assets/mark-192.png" alt="" width="36" height="36"><span>Book<b>Atlas</b></span></a>
     <nav class="nav-links" aria-label="{s["product"]}">
       {nav_links}
-      <a class="lang" href="{other_lang_href}" lang="{'en' if lang == 'tr' else 'tr'}" aria-label="{s["other_lang_label"]}">{s["other_lang"]}</a>
+      <a class="lang" href="{other_lang_href}" lang="{'en' if lang == 'tr' else 'tr'}" hreflang="{'en' if lang == 'tr' else 'tr'}"><span aria-hidden="true">{s["other_lang"]}</span><span class="sr">{s["other_lang_label"]}</span></a>
+      <a class="nav-cta" href="{anchors}#download"><span class="long">{s["get_app"]}</span><span class="short">{s["get_app_short"]}</span></a>
     </nav>
   </div>
 </header>
@@ -286,15 +345,15 @@ def layout(*, lang, path, title, description, main, other_lang_href, home_sectio
 <footer class="footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="{home_href}"><img src="{base}assets/icon.png" alt="" width="36" height="36"><span>Book<b>Atlas</b></span></a>
-      <p style="margin-top:12px;max-width:26em">{s["tagline"]}</p>
+      <a class="brand" href="{home_href}"><img src="{base}assets/mark-192.png" alt="" width="36" height="36"><span>Book<b>Atlas</b></span></a>
+      <p class="footer-tagline">{s["tagline"]}</p>
     </div>
     <div>
-      <h4>{s["legal"]}</h4>
+      <h2 class="footer-h">{s["legal"]}</h2>
       <ul>{legal_links}</ul>
     </div>
     <div>
-      <h4>{s["contact"]}</h4>
+      <h2 class="footer-h">{s["contact"]}</h2>
       <ul>
         <li>{email_link("e-posta adresi" if lang == "tr" else "email address")}</li>
         {instagram_item}
@@ -322,15 +381,15 @@ LANDING = {
         "title": "BookAtlas — Read the world, one country at a time",
         "description": "Log the books you read, watch the world map fill in, and discover overlooked authors from every corner of the globe.",
         "eyebrow": "Reading tracker · World literature",
+        "news": "New: BookAtlas is now on Google Play",
         "h1": "Read the world,<br><em>one country at a time.</em>",
-        "lede": "BookAtlas turns your reading into a map. Log the books you finish, watch countries light up, and let an AI guide point you to the authors the bestseller lists overlooked.",
+        "lede": "BookAtlas turns your reading into a map. Log the books you finish, watch countries light up, and let an AI guide point you to the authors the bestseller lists overlook.",
         "app_store": ("Download on the", "App Store"),
         "google_play": ("Get it on", "Google Play"),
-        "cta_note": "Free to use. Available in English and Turkish.",
-        "card_title": "My reading atlas",
-        "card_year": "2026",
-        "stats": [("42", "books"), ("17", "countries"), ("31", "authors")],
-        "card_caption": "Illustrative example",
+        "cta_note": "Free on iPhone and Android. In English and Turkish.",
+        "card_title": "Your reading atlas",
+        "legend": [("read", "Read from"), ("picked", "Selected"), ("empty", "Not yet")],
+        "card_caption": "Illustration",
         "how_h2": "From a finished book to a coloured map",
         "how_p": "Three steps, a few seconds each.",
         "steps": [
@@ -341,15 +400,15 @@ LANDING = {
         "features_h2": "Everything a curious reader needs",
         "features_p": "No feeds, no ads, no noise. Just your books and where they take you.",
         "features": [
-            ("🗺️", "A map of your reading", "Filter by country, city, author or year and see your reading life at a glance."),
-            ("📚", "Reading list and goals", "Keep track of what you want to read next and set yearly goals for books and countries."),
-            ("📊", "Statistics", "Most-read authors and countries, books per year and your best reading months."),
-            ("✨", "AI book assistant", "Personal recommendations based on what you have read, with a short reason for each pick."),
-            ("🌍", "Country literature", "Pick any country on the map and get a book by an author from there."),
-            ("🎬", "Movie pairings", "A daily film suggestion that matches the mood of the books on your shelf."),
-            ("📷", "Barcode scanning", "Point your camera at the ISBN and the title and author fill in for you."),
-            ("🖼️", "Shareable map card", "Turn your map into an image and share how far your reading has travelled."),
-            ("📤", "Your data stays yours", "Export your books as a CSV file whenever you want. View your map even when you are offline."),
+            ("map", "A map of your reading", "Filter by country, city, author or year and see your reading life at a glance."),
+            ("scan", "ISBN scanning", "Point your camera at the barcode on the back cover and the title and author fill in for you."),
+            ("list", "Reading list and goals", "Keep track of what you want to read next and set yearly goals for books and countries."),
+            ("chart", "Statistics", "Most-read authors and countries, books per year and your best reading months."),
+            ("spark", "AI recommendations", "Picks based on what you have read that lean toward lesser-known authors, each with a short reason."),
+            ("globe", "Country literature", "Pick any country on the map and get a book by an author from there."),
+            ("film", "Movie pairings", "A daily film suggestion that matches the mood of the books on your shelf."),
+            ("share", "Shareable map card", "Turn your map into an image and share how far your reading has travelled."),
+            ("export", "Your data stays yours", "Export your books as a CSV file whenever you want. View your map even when you are offline."),
         ],
         "band_eyebrow": "Alternative literature",
         "band_h2": "The shelf <em>beyond</em> the bestsellers",
@@ -376,7 +435,7 @@ LANDING = {
                 "Room for more country literature discoveries (2 credits each)",
             ], True),
         ],
-        "premium_note": "Prices are shown in the app in your local currency. Subscriptions are billed through the App Store or Google Play and can be cancelled at any time.",
+        "premium_note": "For now, Premium is available as a free 7-day trial, once per account. Start it from your profile in the app. It ends on its own and you are not charged.",
         "promise_h2": "Built to respect readers",
         "promise": [
             ("No ads", "Nothing is sold to advertisers, and there are no ads in the app."),
@@ -385,8 +444,11 @@ LANDING = {
             ("Delete anytime", "Remove your account and data from your profile in a few taps."),
         ],
         "faq_h2": "Questions",
+        "final_h2": "Start your reading atlas",
+        "final_p": "Free on iPhone and Android. Your first book colours your first country.",
         "faq": [
-            ("Is BookAtlas free?", "Yes. Logging books, the world map, the reading list, goals and statistics are free. Free accounts also get 3 AI recommendation credits per day. Premium raises that to 20."),
+            ("Is BookAtlas free?", "Yes. Logging books, the world map, the reading list, goals and statistics are free. Free accounts also get 3 AI recommendation credits per day. Premium raises that to 20, and for now you can try it free for 7 days."),
+            ("Is it on Android?", "Yes. BookAtlas is on the App Store for iPhone and on Google Play for Android. Your books are kept in your account, so you can sign in on either."),
             ("Which languages does it support?", "The app is available in English and Turkish, and it follows your device language. You can log books in any language."),
             ("How do the AI recommendations work?", "When you ask for a recommendation, the titles, authors and countries of the books you have read are sent to an AI model, together with anything you type. Your name and email are not sent. Recommendations are generated by AI and may contain mistakes, so check a book before you buy it."),
             ("Do I need an account?", "Yes. Your books are stored in your account so that they are there when you change phones."),
@@ -397,15 +459,15 @@ LANDING = {
         "title": "BookAtlas — Dünyayı ülke ülke oku",
         "description": "Okuduğun kitapları kaydet, dünya haritasının boyanmasını izle ve dünyanın dört bir yanından gözden kaçmış yazarları keşfet.",
         "eyebrow": "Okuma takibi · Dünya edebiyatı",
+        "news": "Yeni: BookAtlas artık Google Play’de",
         "h1": "Dünyayı<br><em>ülke ülke oku.</em>",
         "lede": "BookAtlas okuduklarını bir haritaya dönüştürür. Bitirdiğin kitapları kaydet, ülkelerin renklenmesini izle ve çok satanlar listesinin gözden kaçırdığı yazarları yapay zekâ rehberiyle keşfet.",
         "app_store": ("App Store’dan", "İndir"),
         "google_play": ("Google Play’den", "İndir"),
-        "cta_note": "Kullanımı ücretsiz. Türkçe ve İngilizce.",
-        "card_title": "Okuma atlasım",
-        "card_year": "2026",
-        "stats": [("42", "kitap"), ("17", "ülke"), ("31", "yazar")],
-        "card_caption": "Örnek görsel",
+        "cta_note": "iPhone ve Android’de ücretsiz. Türkçe ve İngilizce.",
+        "card_title": "Okuma atlasın",
+        "legend": [("read", "Okuduğun ülkeler"), ("picked", "Seçili"), ("empty", "Henüz değil")],
+        "card_caption": "Temsili görsel",
         "how_h2": "Biten bir kitaptan boyanmış bir haritaya",
         "how_p": "Üç adım, her biri birkaç saniye.",
         "steps": [
@@ -416,15 +478,15 @@ LANDING = {
         "features_h2": "Meraklı bir okurun ihtiyacı olan her şey",
         "features_p": "Akış yok, reklam yok, gürültü yok. Yalnızca kitapların ve seni götürdükleri yerler.",
         "features": [
-            ("🗺️", "Okumalarının haritası", "Ülkeye, şehre, yazara ya da yıla göre filtrele; okuma hayatını tek bakışta gör."),
-            ("📚", "Okuma listesi ve hedefler", "Sırada ne okuyacağını takip et, yıllık kitap ve ülke hedefleri koy."),
-            ("📊", "İstatistikler", "En çok okuduğun yazarlar ve ülkeler, yıllara göre kitap sayın ve en verimli ayların."),
-            ("✨", "Yapay zekâ kitap asistanı", "Okuduklarına göre kişisel öneriler; her öneriyle birlikte kısa bir gerekçe."),
-            ("🌍", "Ülke edebiyatı", "Haritadan bir ülke seç, o ülkeden bir yazarın kitabını öneri olarak al."),
-            ("🎬", "Film eşleştirmeleri", "Rafındaki kitapların havasına uyan günlük bir film önerisi."),
-            ("📷", "Barkod tarama", "Kamerayı ISBN’e tut; kitap adı ve yazar kendiliğinden dolsun."),
-            ("🖼️", "Paylaşılabilir harita kartı", "Haritanı bir görsele dönüştür, okumalarının nerelere uzandığını paylaş."),
-            ("📤", "Verin senin", "Kitaplarını dilediğin zaman CSV dosyası olarak dışa aktar. Haritanı çevrimdışıyken de gör."),
+            ("map", "Okumalarının haritası", "Ülkeye, şehre, yazara ya da yıla göre filtrele; okuma hayatını tek bakışta gör."),
+            ("scan", "ISBN tarama", "Kamerayı arka kapaktaki barkoda tut; kitap adı ve yazar kendiliğinden dolsun."),
+            ("list", "Okuma listesi ve hedefler", "Sırada ne okuyacağını takip et, yıllık kitap ve ülke hedefleri koy."),
+            ("chart", "İstatistikler", "En çok okuduğun yazarlar ve ülkeler, yıllara göre kitap sayın ve en verimli ayların."),
+            ("spark", "Yapay zekâ önerileri", "Okuduklarına göre, az bilinen yazarlara yönelen öneriler; her biri kısa bir gerekçeyle."),
+            ("globe", "Ülke edebiyatı", "Haritadan bir ülke seç, o ülkeden bir yazarın kitabını öneri olarak al."),
+            ("film", "Film eşleştirmeleri", "Rafındaki kitapların havasına uyan günlük bir film önerisi."),
+            ("share", "Paylaşılabilir harita kartı", "Haritanı bir görsele dönüştür, okumalarının nerelere uzandığını paylaş."),
+            ("export", "Verin senin", "Kitaplarını dilediğin zaman CSV dosyası olarak dışa aktar. Haritanı çevrimdışıyken de gör."),
         ],
         "band_eyebrow": "Alternatif edebiyat",
         "band_h2": "Çok satanların <em>ötesindeki</em> raf",
@@ -451,7 +513,7 @@ LANDING = {
                 "Daha çok ülke edebiyatı keşfi (her biri 2 kredi)",
             ], True),
         ],
-        "premium_note": "Fiyatlar uygulamada kendi para biriminle gösterilir. Abonelikler App Store veya Google Play üzerinden ücretlendirilir ve dilediğin zaman iptal edilebilir.",
+        "premium_note": "Premium şimdilik hesap başına bir kez, 7 günlük ücretsiz deneme olarak sunuluyor. Uygulamada profilinden başlatabilirsin. Süre bitince kendiliğinden sona erer, ücret alınmaz.",
         "promise_h2": "Okura saygıyla tasarlandı",
         "promise": [
             ("Reklam yok", "Reklamverenlere hiçbir şey satılmaz; uygulamada reklam bulunmaz."),
@@ -460,8 +522,11 @@ LANDING = {
             ("Dilediğinde sil", "Hesabını ve verilerini profilinden birkaç dokunuşla kaldır."),
         ],
         "faq_h2": "Sorular",
+        "final_h2": "Okuma atlasına başla",
+        "final_p": "iPhone ve Android’de ücretsiz. İlk kitabın ilk ülkeni boyar.",
         "faq": [
-            ("BookAtlas ücretsiz mi?", "Evet. Kitap kaydı, dünya haritası, okuma listesi, hedefler ve istatistikler ücretsizdir. Ücretsiz hesaplar günde 3 yapay zekâ öneri kredisi kullanır; Premium bunu 20’ye çıkarır."),
+            ("BookAtlas ücretsiz mi?", "Evet. Kitap kaydı, dünya haritası, okuma listesi, hedefler ve istatistikler ücretsizdir. Ücretsiz hesaplar günde 3 yapay zekâ öneri kredisi kullanır; Premium bunu 20’ye çıkarır. Premium’u şimdilik 7 gün ücretsiz deneyebilirsin."),
+            ("Android’de var mı?", "Evet. BookAtlas iPhone için App Store’da, Android için Google Play’de. Kitapların hesabında saklanır; ikisinde de aynı hesapla giriş yapabilirsin."),
             ("Hangi dilleri destekliyor?", "Uygulama Türkçe ve İngilizce kullanılabilir ve cihazının dilini izler. Kitaplarını istediğin dilde kaydedebilirsin."),
             ("Yapay zekâ önerileri nasıl çalışıyor?", "Öneri istediğinde okuduğun kitapların adı, yazarı ve ülkesi, yazdığın istekle birlikte bir yapay zekâ modeline gönderilir. Adın ve e-posta adresin gönderilmez. Öneriler yapay zekâ tarafından üretilir ve hata içerebilir; satın almadan önce kitabı kontrol etmeni öneririz."),
             ("Hesap açmam gerekiyor mu?", "Evet. Kitapların hesabında saklanır; böylece telefon değiştirdiğinde kaybolmaz."),
@@ -472,6 +537,26 @@ LANDING = {
 
 
 SOON = {"en": ("Coming soon to", "Google Play"), "tr": ("Yakında", "Google Play’de")}
+
+# Özellik ikonları: 24×24, çizgi, currentColor. Emoji yerine (her cihazda aynı görünür).
+ICONS = {
+    "map": '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+    "scan": '<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/>',
+    "list": '<path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1Z"/>',
+    "chart": '<path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/>',
+    "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m12 8 1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5Z"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/>',
+    "film": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    "share": '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/>',
+    "export": '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
+}
+
+
+def icon(name: str) -> str:
+    return (
+        '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+        f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
+    )
 
 
 def store_button(key: str, labels: tuple[str, str], primary: bool, lang: str) -> str:
@@ -486,6 +571,14 @@ def store_button(key: str, labels: tuple[str, str], primary: bool, lang: str) ->
     return f'<span class="btn {style} btn-soon" aria-disabled="true">{inner}</span>'
 
 
+def store_buttons(c: dict, lang: str) -> str:
+    return (
+        store_button("app_store_url", c["app_store"], True, lang)
+        + "\n        "
+        + store_button("google_play_url", c["google_play"], True, lang)
+    )
+
+
 def landing(lang: str) -> str:
     c = LANDING[lang]
     store_todo = f' {todo("App Store bağlantısı eklenecek")}' if not CONFIG.get("app_store_url") else ""
@@ -498,10 +591,14 @@ def landing(lang: str) -> str:
         f'<p><a href="{html.escape(instagram)}" rel="noopener">{c["band_link"]} →</a>{tiktok_link}</p>'
         if instagram else f'<p>{c["band_link"]} {todo("Instagram bağlantısı")}</p>'
     )
+    news = (
+        f'<p class="news"><span class="news-dot" aria-hidden="true"></span>{c["news"]}</p>'
+        if CONFIG.get("google_play_url") else ""
+    )
 
     steps = "".join(f"<li><h3>{t}</h3><p>{p}</p></li>" for t, p in c["steps"])
     features = "".join(
-        f'<article><div class="glyph" aria-hidden="true">{g}</div><h3>{t}</h3><p>{p}</p></article>'
+        f'<article><div class="glyph">{icon(g)}</div><h3>{t}</h3><p>{p}</p></article>'
         for g, t, p in c["features"]
     )
     shelf = "".join(f"<li><b>{t}</b>{p}</li>" for t, p in c["shelf"])
@@ -512,25 +609,27 @@ def landing(lang: str) -> str:
     )
     promise = "".join(f"<li><b>{t}</b><span>{p}</span></li>" for t, p in c["promise"])
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in c["faq"])
-    stats = "".join(f"<div><b>{n}</b><span>{label}</span></div>" for n, label in c["stats"])
+    legend = "".join(
+        f'<li><span class="key key-{k}" aria-hidden="true"></span>{label}</li>' for k, label in c["legend"]
+    )
 
     return f"""
 <section class="hero">
   <div class="wrap">
     <div>
+      {news}
       <span class="eyebrow">{c["eyebrow"]}</span>
       <h1>{c["h1"]}</h1>
       <p class="lede">{c["lede"]}</p>
       <div class="cta" id="download">
-        {store_button("app_store_url", c["app_store"], True, lang)}
-        {store_button("google_play_url", c["google_play"], False, lang)}
+        {store_buttons(c, lang)}
       </div>
       <p class="cta-note">{c["cta_note"]}{store_todo}</p>
     </div>
-    <figure class="map-card" style="margin:0">
-      <header>{c["card_title"]} <span>{c["card_year"]}</span></header>
+    <figure class="map-card">
+      <header><span class="map-title">{c["card_title"]}</span><span class="compass" aria-hidden="true">N</span></header>
       {map_svg()}
-      <div class="map-stats">{stats}</div>
+      <ul class="map-legend">{legend}</ul>
       <figcaption>{c["card_caption"]}</figcaption>
     </figure>
   </div>
@@ -567,7 +666,7 @@ def landing(lang: str) -> str:
   <div class="wrap">
     <div class="section-head"><h2>{c["premium_h2"]}</h2><p>{c["premium_p"]}</p></div>
     <div class="plans">{plans}</div>
-    <p style="margin-top:18px;color:var(--ink-faint);font-size:15px">{c["premium_note"]}</p>
+    <p class="plans-note">{c["premium_note"]}</p>
   </div>
 </section>
 
@@ -582,6 +681,16 @@ def landing(lang: str) -> str:
   <div class="wrap">
     <div class="section-head"><h2>{c["faq_h2"]}</h2></div>
     <div class="faq">{faq}</div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>{c["final_h2"]}</h2>
+    <p>{c["final_p"]}</p>
+    <div class="cta">
+      {store_buttons(c, lang)}
+    </div>
   </div>
 </section>
 """
@@ -599,27 +708,75 @@ def language_redirect(target: str) -> str:
     )
 
 
+# Arama motorları için uygulama bilgisi (schema.org). Puan / yorum / indirme sayısı yok.
+def app_jsonld(lang: str) -> str:
+    c = LANDING[lang]
+    same_as = [CONFIG[k] for k in ("app_store_url", "google_play_url", "instagram_url", "tiktok_url") if CONFIG.get(k)]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "BookAtlas",
+        "url": page_url("tr/index.html" if lang == "tr" else "index.html"),
+        "description": c["description"],
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS, Android",
+        "inLanguage": ["en", "tr"],
+        "image": SITE + "assets/mark-512.png",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "sameAs": same_as,
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
+
+
 def build_landing() -> None:
     en, tr = LANDING["en"], LANDING["tr"]
-    alternates = (
-        '<link rel="alternate" hreflang="en" href="{en}">\n'
-        '<link rel="alternate" hreflang="tr" href="{tr}">\n'
-    )
+    alt = alternates("index.html", "tr/index.html")
     write("index.html", layout(
         lang="en", path="index.html", title=en["title"], description=en["description"],
         main=landing("en"), other_lang_href="tr/",
-        head_extra=alternates.format(en="./", tr="tr/") + language_redirect("tr/"),
+        head_extra=alt + app_jsonld("en") + language_redirect("tr/"),
         show_draft=False,
     ))
     write("tr/index.html", layout(
         lang="tr", path="tr/index.html", title=tr["title"], description=tr["description"],
         main=landing("tr"), other_lang_href="../?lang=en",
-        head_extra=alternates.format(en="../", tr="./"),
+        head_extra=alt + app_jsonld("tr"),
         show_draft=False,
     ))
 
 
+# GitHub Pages bilinmeyen her adreste 404.html'i gösterir; iki dilli tek sayfa.
+def build_404() -> None:
+    en, tr = STRINGS["en"], STRINGS["tr"]
+    main = f"""
+<section class="notfound">
+  <div class="wrap">
+    <h1>{en["not_found_h1"]}</h1>
+    <p>{en["not_found_p"]}</p>
+    <p><a class="btn btn-primary" href="/">{en["not_found_home"]}</a></p>
+    <div lang="tr">
+      <h2>{tr["not_found_h1"]}</h2>
+      <p>{tr["not_found_p"]}</p>
+      <p><a class="btn btn-ghost" href="/tr/">{tr["not_found_home"]}</a></p>
+    </div>
+  </div>
+</section>
+"""
+    write("404.html", layout(
+        lang="en", path="404.html", title="Page not found — BookAtlas",
+        description=en["not_found_p"], main=main, other_lang_href="/tr/",
+        home_sections=False, absolute_base=True, indexable=False,
+    ))
+
+
 # ── Hukuki sayfalar ──────────────────────────────────────────────────────────
+
+# Geniş tablolar klavyeyle de kaydırılabilsin (yalnız biçim; metin değişmez).
+TABLE_REGION = {
+    "en": '<div class="table-scroll" tabindex="0" role="region" aria-label="Table (scrolls sideways)">',
+    "tr": '<div class="table-scroll" tabindex="0" role="region" aria-label="Tablo (yana kaydırılabilir)">',
+}
+
 
 def doc_page(*, lang, path, page, nav, current, other_lang_href, head_extra=""):
     s = STRINGS[lang]
@@ -636,7 +793,7 @@ def doc_page(*, lang, path, page, nav, current, other_lang_href, head_extra=""):
     <nav class="doc-nav" aria-label="{s["legal"]}">{pills}</nav>
     <h1>{page["h1"]}</h1>
     <p class="meta">{s["updated"]}: {updated}</p>
-    {fill(page["body"], lang)}
+    {fill(page["body"], lang).replace('<div class="table-scroll">', TABLE_REGION[lang])}
   </div>
 </article>
 """
@@ -662,12 +819,14 @@ def build_legal() -> None:
         write(f"tr/{slug}.html", doc_page(
             lang="tr", path=f"tr/{slug}.html", page=page, nav=legal_tr.NAV, current=slug,
             other_lang_href=f"../{english}?lang=en" if english else "../?lang=en",
+            head_extra=alternates(english, f"tr/{slug}.html"),
         ))
     for slug, page in legal_en.PAGES.items():
         # Uygulama bu adresleri iki dilde de açar; Türkçe cihazlar Türkçe metne gider.
         write(f"{slug}.html", doc_page(
             lang="en", path=f"{slug}.html", page=page, nav=legal_en.NAV, current=slug,
-            other_lang_href=page["tr"], head_extra=language_redirect(page["tr"]),
+            other_lang_href=page["tr"],
+            head_extra=alternates(f"{slug}.html", page["tr"]) + language_redirect(page["tr"]),
         ))
 
     # Eski adres çalışmaya devam etsin.
@@ -685,9 +844,34 @@ def build_legal() -> None:
 """)
 
 
+# Arama motorları: site haritası (dil karşılıklarıyla) ve robots.txt.
+def build_sitemap() -> None:
+    pairs = [("index.html", "tr/index.html")]
+    pairs += [(f"{slug}.html", page["tr"]) for slug, page in legal_en.PAGES.items()]
+    paired_tr = {tr for _, tr in pairs}
+    pairs += [(None, f"tr/{slug}.html") for slug in legal_tr.PAGES if f"tr/{slug}.html" not in paired_tr]
+    entries = []
+    for en, tr in pairs:
+        links = "".join(
+            f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{page_url(path)}"/>'
+            for code, path in (("en", en), ("tr", tr)) if en and tr
+        )
+        for path in (en, tr):
+            if path:
+                entries.append(f"  <url>\n    <loc>{page_url(path)}</loc>{links}\n  </url>")
+    write("sitemap.xml", (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(entries) + "\n</urlset>\n"
+    ))
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+
+
 if __name__ == "__main__":
     build_landing()
     build_legal()
+    build_404()
+    build_sitemap()
     missing = [key for key, current in CONFIG.items() if current is None]
     if missing:
         print("\nDoldurulması gereken alanlar:", ", ".join(missing))

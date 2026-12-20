@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bookatlas.info/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/privacy_policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/privacy_policy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/aydinlatma-metni-uyeler.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/tr/aydinlatma-metni-uyeler.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/privacy_policy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/aydinlatma-metni-uyeler.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/terms_of_use.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/terms_of_use.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/kullanici-sozlesmesi.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/tr/kullanici-sozlesmesi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/terms_of_use.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/kullanici-sozlesmesi.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/account_deletion.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/account_deletion.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/hesap-silme.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/tr/hesap-silme.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/account_deletion.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/hesap-silme.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/explicit_consent.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/explicit_consent.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/acik-riza-beyani.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/tr/acik-riza-beyani.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bookatlas.info/explicit_consent.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bookatlas.info/tr/acik-riza-beyani.html"/>
+  </url>
+  <url>
+    <loc>https://bookatlas.info/tr/aydinlatma-metni-misafirler.html</loc>
+  </url>
+</urlset>
