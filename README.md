@@ -16,6 +16,10 @@ python3 build.py
 - Görünüm: `assets/site.css`. Renkler: yeşil `#014421`, lacivert `#1a1a2e` / `#16213e`, altın `#D4A853` (yalnız lacivert zeminde; açık zeminde metin altını `#7a5c14`).
 - `build.py` ayrıca `404.html`, `sitemap.xml` ve `robots.txt` üretir. Canonical, hreflang ve Open Graph adresleri `SITE` sabitinden gelir.
 
+## Arşiv
+
+`tr/arsiv/` ve `archive/`: üyelerin daha önce onayladığı metinlerin değişmez kopyaları (rıza kaydının ispatı). `build.py` bu dosyalara dokunmaz; elle değiştirme ve silme. Rıza metni değişmeden önce eski sayfayı buraya ekle; dosya adında uygulamadaki rıza sürümü yer alır.
+
 ## Görseller
 
 - `assets/mark-192.png`, `mark-512.png`, `apple-touch-icon.png`, `favicon-32.png`: uygulama ikonundan (iOS 1024 px) kırpılmış kare logo.
