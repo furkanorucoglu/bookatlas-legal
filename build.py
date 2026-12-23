@@ -782,7 +782,7 @@ TABLE_REGION = {
 
 def doc_page(*, lang, path, page, nav, current, other_lang_href, head_extra=""):
     s = STRINGS[lang]
-    updated = CONFIG["updated_tr"] if lang == "tr" else CONFIG["updated_en"]
+    updated = page.get("updated") or CONFIG["updated_tr" if lang == "tr" else "updated_en"]
     pills = "".join(
         '<a href="{}.html"{}>{}</a>'.format(
             slug, ' aria-current="page"' if slug == current else "", label

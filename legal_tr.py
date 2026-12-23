@@ -18,8 +18,8 @@ RECIPIENTS_TABLE = """
     <tr><td>OpenStreetMap Foundation (Nominatim)</td><td>Birleşik Krallık</td><td>Kitap kaydına girdiğiniz şehir ve ülke adı (sunucumuz üzerinden iletilir)</td><td>Şehrin haritada konumlandırılması</td></tr>
     <tr><td>OMDb API ve afiş görsellerini barındıran sunucular</td><td>ABD</td><td>Önerilen filmin adı ve yılı (sunucumuz üzerinden iletilir); afiş görseli yüklenirken IP adresiniz</td><td>Film afişi görseli</td></tr>
     <tr><td>GitHub, Inc. (GitHub Pages)</td><td>ABD</td><td>Uygulama içinden hukuki metin sayfalarını açtığınızda IP adresiniz</td><td>Hukuki metinlerin ve internet sitesinin yayımlanması</td></tr>
-    <tr><td>RevenueCat, Inc.</td><td>ABD</td><td>Kullanıcı kimlik numaranız, satın aldığınız ürün, abonelik durumu ve süresi</td><td>Premium aboneliğin yönetilmesi (uygulama içi satın alma kullanıma açıldığında)</td></tr>
-    <tr><td>Apple Inc. / Google LLC (uygulama mağazaları)</td><td>ABD</td><td>Satın alma ve abonelik işlemleri. Ödeme kartı bilgileriniz yalnızca mağaza tarafından işlenir, bize iletilmez.</td><td>Ödemenin alınması (uygulama içi satın alma kullanıma açıldığında)</td></tr>
+    <tr><td>RevenueCat, Inc.</td><td>ABD</td><td>Kullanıcı kimlik numaranız, IP adresiniz, cihaz markası ve modeli, işletim sistemi ve uygulama sürümü, dil tercihi, mağaza ülkesi ve iOS’ta uygulama geliştiricisine özgü cihaz kimliği (satın alma yapmasanız da, üyelik durumunuzu kontrol etmek için); satın alırsanız ürün, abonelik durumu ve süresi</td><td>Premium üyelik durumunun kontrol edilmesi ve aboneliğin yönetilmesi</td></tr>
+    <tr><td>Apple Inc. / Google LLC (uygulama mağazaları)</td><td>ABD</td><td>Satın alma ve abonelik işlemleri. Ödeme kartı bilgileriniz yalnızca mağaza tarafından işlenir, bize iletilmez.</td><td>Ödemenin alınması</td></tr>
   </tbody>
 </table>
 </div>
@@ -71,6 +71,7 @@ PAGES = {}
 # ─────────────────────────────────────────────────────────────────────────────
 PAGES["aydinlatma-metni-uyeler"] = {
     "title": "Üyelere İlişkin Aydınlatma Metni",
+    "updated": "23.12.2026",
     "h1": "Üyelere İlişkin Kişisel Verilerin Korunması Hakkında Aydınlatma Metni",
     "description": "BookAtlas üyelerinin kişisel verilerinin 6698 sayılı Kanun kapsamında nasıl işlendiğine ilişkin aydınlatma metni.",
     "body": """
@@ -85,6 +86,7 @@ PAGES["aydinlatma-metni-uyeler"] = {
   <li><strong>Abonelik bilgileri:</strong> premium üyelik durumu, plan türü, satın alınan ürün, satın almanın yapıldığı mağaza, başlangıç ve bitiş tarihleri. Ödeme kartı bilgileriniz tarafımızca işlenmez; ödemeler App Store veya Google Play üzerinden alınır.</li>
   <li><strong>Hukuki işlem bilgileri:</strong> kullanıcı sözleşmesini, bu aydınlatma metnini ve açık rıza beyanını onayladığınız zaman ve metin sürümü ile 13 yaşını doldurduğunuza ilişkin beyanınız.</li>
   <li><strong>İşlem güvenliği bilgileri:</strong> IP adresi, oturum ve erişim kayıtları, yapay zekâ ve arama özelliklerinin günlük kullanım sayıları.</li>
+  <li><strong>Üyelik kontrolü için cihaz bilgileri:</strong> aşağıdaki RevenueCat satırında sayılan teknik bilgiler.</li>
   <li><strong>Bildirim bilgileri</strong> (yalnız pazarlama bildirimine rıza verirseniz): cihaz belirteci, Firebase kurulum kimliği, teknik cihaz/uygulama bilgisi, IP adresi, cihaz platformu, dil tercihi, telefonda bildirim izninin açık olup olmadığı, bildirim içeriği, rıza verme ve geri alma zamanı ile metin sürümü, size bildirim gönderildiğine ilişkin kayıt.</li>
   <li><strong>Tercih bilgileri:</strong> dil tercihiniz ve uygulama ayarlarınız. Bu bilgiler oturum bilginizle birlikte cihazınızda yerel olarak saklanır.</li>
 </ul>
@@ -206,6 +208,7 @@ PAGES["aydinlatma-metni-misafirler"] = {
 # ─────────────────────────────────────────────────────────────────────────────
 PAGES["acik-riza-beyani"] = {
     "title": "Açık Rıza Beyanı",
+    "updated": "23.12.2026",
     "h1": "Açık Rıza Beyanı",
     "description": "BookAtlas üyelerinin kişisel verilerinin yurt dışına aktarılmasına ilişkin açık rıza beyanı.",
     "body": """
@@ -340,6 +343,7 @@ PAGES["kullanici-sozlesmesi"] = {
 # ─────────────────────────────────────────────────────────────────────────────
 PAGES["hesap-silme"] = {
     "title": "Hesap Silme",
+    "updated": "23.12.2026",
     "h1": "Hesap Silme",
     "description": "BookAtlas hesabınızı ve verilerinizi nasıl sileceğiniz.",
     "body": """
@@ -368,6 +372,7 @@ PAGES["hesap-silme"] = {
   <li>Bildirim belirteciniz, bildirim rıza kayıtlarınız ve size ait gönderim kayıtları.</li>
 </ul>
 <p>Yalnız bildirimleri kapatmak için hesabınızı silmeniz gerekmez; Profil’den kapatabilirsiniz.</p>
+<p>RevenueCat’teki üyelik kaydınız kendiliğinden silinmez; silinmesi için {{EMAIL}} adresine yazabilirsiniz.</p>
 <p>Silme işlemi geri alınamaz. Verilerin yedekleme sistemlerinden tamamen kaldırılması en fazla 30 gün sürebilir. Mevzuat gereği saklanması zorunlu olan kayıtlar, ilgili yasal süre boyunca saklanmaya devam edebilir. Aynı e-posta adresiyle yeniden hesap oluşturabilirsiniz; ancak eski verilerinize erişemezsiniz.</p>
 
 <div class="box">

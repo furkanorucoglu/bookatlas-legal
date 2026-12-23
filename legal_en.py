@@ -17,8 +17,8 @@ RECIPIENTS_TABLE = """
     <tr><td>OpenStreetMap Foundation (Nominatim)</td><td>United Kingdom</td><td>The city and country name you enter on a book entry (relayed through our server)</td><td>Placing the city on the map</td></tr>
     <tr><td>OMDb API and the servers hosting poster images</td><td>USA</td><td>Title and year of a recommended movie (relayed through our server); your IP address when a poster image loads</td><td>Movie poster image</td></tr>
     <tr><td>GitHub, Inc. (GitHub Pages)</td><td>USA</td><td>Your IP address when you open the legal pages from within the App</td><td>Publishing the legal documents and this website</td></tr>
-    <tr><td>RevenueCat, Inc.</td><td>USA</td><td>Your user ID, purchased product, subscription status and period</td><td>Managing Premium subscriptions (once in-app purchases are available)</td></tr>
-    <tr><td>Apple Inc. / Google LLC (app stores)</td><td>USA</td><td>Purchase and subscription transactions. Your payment card details are handled only by the store and are never shared with us.</td><td>Taking payment (once in-app purchases are available)</td></tr>
+    <tr><td>RevenueCat, Inc.</td><td>USA</td><td>Your user ID, IP address, device brand and model, operating system and app version, language preference, store country and, on iOS, a vendor-specific device identifier (even if you have not bought anything, to check your membership status); if you subscribe, the product, subscription status and period</td><td>Checking Premium status and managing subscriptions</td></tr>
+    <tr><td>Apple Inc. / Google LLC (app stores)</td><td>USA</td><td>Purchase and subscription transactions. Your payment card details are handled only by the store and are never shared with us.</td><td>Taking payment</td></tr>
   </tbody>
 </table>
 </div>
@@ -51,6 +51,7 @@ PAGES = {}
 
 PAGES["privacy_policy"] = {
     "title": "Privacy Policy",
+    "updated": "23 December 2026",
     "h1": "Privacy Policy",
     "description": "How BookAtlas collects, uses, shares and protects your personal data.",
     "tr": "tr/aydinlatma-metni-uyeler.html",
@@ -70,6 +71,7 @@ PAGES["privacy_policy"] = {
   <li><strong>Subscription:</strong> Premium status, plan, purchased product, store, start and end dates. We never receive your payment card details; payments are taken by the App Store or Google Play.</li>
   <li><strong>Legal records:</strong> when you accepted the Terms of Use, this Privacy Policy and the Explicit Consent Statement, which version you accepted, and your confirmation that you are at least 13.</li>
   <li><strong>Security:</strong> IP address, session and access logs, and daily usage counts for the AI and search features.</li>
+  <li><strong>Device information for membership checks:</strong> the technical data listed in the RevenueCat row below.</li>
   <li><strong>Notification data</strong> (only if you consent to promotional notifications): device token, Firebase installation ID, technical device/app information, IP address, device platform, language, whether notifications are allowed on your phone, notification content, time and text version of your consent and withdrawal, and records that a notification was sent to you.</li>
   <li><strong>Preferences:</strong> your language preference and app settings, which are stored locally on your device together with your session.</li>
 </ul>
@@ -232,6 +234,7 @@ PAGES["terms_of_use"] = {
 
 PAGES["account_deletion"] = {
     "title": "Account Deletion",
+    "updated": "23 December 2026",
     "h1": "Account Deletion",
     "description": "How to delete your BookAtlas account and data.",
     "tr": "tr/hesap-silme.html",
@@ -261,6 +264,7 @@ PAGES["account_deletion"] = {
   <li>your notification token, notification consent records and records of notifications sent to you.</li>
 </ul>
 <p>You do not need to delete your account to stop notifications; turn them off in Profile.</p>
+<p>Your RevenueCat membership record is not deleted automatically; write to {{EMAIL}} to have it deleted.</p>
 <p>Deletion cannot be undone. Removing data completely from backup systems can take up to 30 days. Records we are legally required to keep may be retained for the relevant statutory period. You can create a new account with the same email address, but you will not have access to your old data.</p>
 
 <div class="box">
@@ -291,6 +295,7 @@ PAGES["notification_consent"] = {
 
 PAGES["explicit_consent"] = {
     "title": "Explicit Consent Statement",
+    "updated": "23 December 2026",
     "h1": "Explicit Consent Statement",
     "description": "Consent to the transfer of BookAtlas members' personal data to service providers outside Türkiye.",
     "tr": "tr/acik-riza-beyani.html",
