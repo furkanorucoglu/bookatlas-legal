@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll) varsayilan olarak nokta ile baslayan klasorleri yayimlamaz.
+# Yalniz Apple iliskilendirme dosyasi icin .well-known yayimlanir; baska ayar yok.
+include: [".well-known"]
