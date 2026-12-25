@@ -10,13 +10,17 @@ RECIPIENTS_TABLE = """
     <tr><th>Recipient</th><th>Country</th><th>Data</th><th>Purpose</th></tr>
   </thead>
   <tbody>
-    <tr><td>Supabase Inc.</td><td>{{SUPABASE_REGION_EN}}</td><td>Account, profile, book entries, reading list, goals, recommendation history, profile photo, session and access logs</td><td>Database, authentication, file storage and server functions</td></tr>
-    <tr><td>Anthropic PBC</td><td>USA</td><td>Title, author and country of the books you have read; previously recommended works; the request you type to the assistant. Your name, email address and user ID are not sent.</td><td>Generating AI book and movie recommendations</td></tr>
-    <tr><td>Google LLC (Google Books)</td><td>USA</td><td>Your book search query or ISBN (relayed through our server); your IP address when a cover image loads</td><td>Book details and cover images</td></tr>
-    <tr><td>Internet Archive (Open Library)</td><td>USA</td><td>Your book search query or ISBN (relayed through our server); your IP address when a cover image loads</td><td>Book details and cover images</td></tr>
+    <tr><td>Supabase Inc.</td><td>{{SUPABASE_REGION_EN}}</td><td>Account, profile, book entries, reading list, goals, recommendation history, profile photo, subscription details, consent records, session and access logs, daily feature usage counts, app usage information</td><td>Database, authentication, file storage, server functions and measuring App usage</td></tr>
+    <tr><td>Plus Five Five, Inc. (Resend)</td><td>USA (sent through Ireland)</td><td>Your email address and the content of the verification or password-reset emails sent to you</td><td>Sending account emails</td></tr>
+    <tr><td>Anthropic PBC</td><td>USA</td><td>Title, author and country of the books you have read; previously recommended works; the request you type to the assistant; the book genre selected in the Librarian; the country you ask recommendations for. Your name, email address and user ID are not sent.</td><td>Generating AI book and movie recommendations</td></tr>
+    <tr><td>Google LLC (Google Books)</td><td>USA</td><td>Your book search query, an ISBN, or the title and author of books you saved or were recommended (relayed through our server); your IP address when a cover image loads</td><td>Book details and cover images</td></tr>
+    <tr><td>Internet Archive (Open Library)</td><td>USA</td><td>Your book search query, an ISBN, or the title and author of books you saved or were recommended (relayed through our server); your IP address when a cover image loads</td><td>Book details and cover images</td></tr>
+    <tr><td>Google LLC (ML Kit barcode scanner)</td><td>USA and other countries where Google operates servers</td><td>Device manufacturer and model, operating system and app version, an installation-specific identifier, performance, usage and error information about the scanner; your IP address during the connection. The barcode is read on your device; its image is not sent to Google by this tool.</td><td>Reading the book barcode; Google measuring how the tool performs and fixing its errors</td></tr>
+    <tr><td>Wikimedia Foundation, Inc. (Wikidata)</td><td>USA</td><td>The name of a book’s author (relayed through our server; no information identifying you is sent)</td><td>Finding the author’s country</td></tr>
     <tr><td>OpenStreetMap Foundation (Nominatim)</td><td>United Kingdom</td><td>The city and country name you enter on a book entry (relayed through our server)</td><td>Placing the city on the map</td></tr>
     <tr><td>OMDb API and the servers hosting poster images</td><td>USA</td><td>Title and year of a recommended movie (relayed through our server); your IP address when a poster image loads</td><td>Movie poster image</td></tr>
-    <tr><td>GitHub, Inc. (GitHub Pages)</td><td>USA</td><td>Your IP address when you open the legal pages from within the App</td><td>Publishing the legal documents and this website</td></tr>
+    <tr><td>Google (Google Workspace, email)</td><td>USA and other countries where Google operates servers</td><td>When you write to us: your email address, your name if you give it, and the content of the correspondence</td><td>Receiving and answering requests and complaints</td></tr>
+    <tr><td>GitHub, Inc. (GitHub Pages)</td><td>USA</td><td>Your IP address when you open this website or the legal pages from within the App</td><td>Publishing the legal documents and this website</td></tr>
     <tr><td>RevenueCat, Inc.</td><td>USA</td><td>Your user ID, IP address, device brand and model, operating system and app version, language preference, store country and, on iOS, a vendor-specific device identifier (even if you have not bought anything, to check your membership status); if you subscribe, the product, subscription status and period</td><td>Checking Premium status and managing subscriptions</td></tr>
     <tr><td>Apple Inc. / Google LLC (app stores)</td><td>USA</td><td>Purchase and subscription transactions. Your payment card details are handled only by the store and are never shared with us.</td><td>Taking payment</td></tr>
   </tbody>
@@ -51,7 +55,7 @@ PAGES = {}
 
 PAGES["privacy_policy"] = {
     "title": "Privacy Policy",
-    "updated": "23 December 2026",
+    "updated": "25 December 2026",
     "h1": "Privacy Policy",
     "description": "How BookAtlas collects, uses, shares and protects your personal data.",
     "tr": "tr/aydinlatma-metni-uyeler.html",
@@ -59,22 +63,24 @@ PAGES["privacy_policy"] = {
 <p>This Privacy Policy explains how the BookAtlas mobile app (“BookAtlas”, the “App”) handles your personal data. BookAtlas is operated by {{CONTROLLER}}, who is the data controller.</p>
 """ + CONTACT + """
 <div class="box">
-  <p><strong>In short:</strong> we store what you put into the App so we can show it back to you as a map, a list and statistics. We do not show ads, we do not use third-party analytics, and we do not sell your data. You can export your books and delete your account at any time.</p>
+  <p><strong>In short:</strong> we store what you put into the App so we can show it back to you as a map, a list and statistics. We do not show ads, we do not share your data with other companies for advertising, and we do not sell your data. We also measure how the App is used, so that we can improve it; in version 1.1.8 and later you can turn this off in Profile. You can export your books and delete your account at any time.</p>
 </div>
 
 <h2>1. Data we process</h2>
 <ul>
   <li><strong>Identity:</strong> full name, username, date of birth.</li>
-  <li><strong>Contact:</strong> email address.</li>
+  <li><strong>Contact:</strong> email address and the content of messages you send us.</li>
   <li><strong>Image:</strong> your profile photo, if you upload one.</li>
   <li><strong>Your content and activity:</strong> the books you log (title, author, ISBN, country, city, reader name, finish date and your notes), your reading list, reading goals, reading statistics, the short bio on your profile, a record of map cards you share, the requests you type to the AI assistant, and the history of book and movie recommendations you receive.</li>
   <li><strong>Subscription:</strong> Premium status, plan, purchased product, store, start and end dates. We never receive your payment card details; payments are taken by the App Store or Google Play.</li>
   <li><strong>Legal records:</strong> when you accepted the Terms of Use, this Privacy Policy and the Explicit Consent Statement, which version you accepted, and your confirmation that you are at least 13.</li>
   <li><strong>Security:</strong> IP address, session and access logs, and daily usage counts for the AI and search features.</li>
-  <li><strong>Device information for membership checks:</strong> the technical data listed in the RevenueCat row below.</li>
+  <li><strong>App usage information:</strong> information about when and how you use the App (opening and usage times, screens and features used, in-app actions, error records), together with platform, operating system, app version and language. In version 1.1.8, only the day you open the App and your platform are recorded.</li>
+  <li><strong>Device information for membership checks and the barcode scanner:</strong> the technical data listed in the RevenueCat and Google (ML Kit) rows below.</li>
   <li><strong>Notification data</strong> (only if you consent to promotional notifications): device token, Firebase installation ID, technical device/app information, IP address, device platform, language, whether notifications are allowed on your phone, notification content, time and text version of your consent and withdrawal, and records that a notification was sent to you.</li>
   <li><strong>Preferences:</strong> your language preference and app settings, which are stored locally on your device together with your session.</li>
 </ul>
+<p>App usage information and the device information for membership checks and the barcode scanner are collected automatically.</p>
 <p>The App does not request location permission; you type the country and city yourself. The camera is used only to scan a book barcode or, if you choose, take a profile photo. The photo library is used only to pick a profile photo.</p>
 <p>Book notes are free text. Please do not enter sensitive information about yourself (such as health, beliefs or political views) or personal data about other people.</p>
 
@@ -83,20 +89,21 @@ PAGES["privacy_policy"] = {
   <li>To create and manage your account and verify your identity.</li>
   <li>To store your book entries and build your world map, reading list, goals and statistics.</li>
   <li>To search for books, look up ISBNs and show cover images.</li>
-  <li>To prepare AI book and movie recommendations based on your reading history and your request.</li>
-  <li>To run Premium subscriptions and free trials.</li>
+  <li>To look for book covers and find an author’s country.</li>
+  <li>To prepare AI book and movie recommendations based on your reading history, the genre selected in the Librarian and your request; to arrange the Librarian’s shelves using the genres in your past recommendations; and to suggest books from the BookAtlas editors’ list.</li>
+  <li>To run Premium memberships and subscriptions, and to keep records of free trials started in earlier versions.</li>
   <li>To prevent abuse, apply daily usage limits and keep the service secure.</li>
   <li>To answer your requests and complaints.</li>
-  <li>To fix bugs and improve the service.</li>
+  <li>To measure how the App is used and how it performs, fix technical problems, and improve our services and the user experience.</li>
   <li>To comply with legal obligations.</li>
   <li>If you have consented, to send news and suggestions as notifications and keep proof of your consent.</li>
 </ul>
-<p>We do not sell your data or use it for ad targeting or for third parties' marketing. BookAtlas's own news and suggestion notifications are sent only with your explicit consent.</p>
+<p>We do not sell your data or use it for ad targeting or for third parties' marketing. BookAtlas's own news and suggestion notifications are sent only with your explicit consent. We use your app usage information for personalised promotions and notifications only if you separately give us permission.</p>
 
 <h2>3. Legal bases</h2>
 <ul>
-  <li><strong>Performance of a contract:</strong> your account and all core features, including AI recommendations and subscriptions.</li>
-  <li><strong>Legitimate interests:</strong> preventing abuse, security, fixing bugs and improving the service.</li>
+  <li><strong>Performance of a contract:</strong> your account and all core features, including barcode scanning, AI recommendations and subscriptions.</li>
+  <li><strong>Legitimate interests:</strong> preventing abuse, security, fixing bugs, improving the service, measuring how the App is used and performs, and Google measuring how the barcode scanner performs and fixing its errors.</li>
   <li><strong>Legal obligation:</strong> responding to lawful requests from authorities and meeting retention duties.</li>
   <li><strong>Consent:</strong> the transfer of your data to service providers outside Türkiye, as described in the <a href="explicit_consent.html">Explicit Consent Statement</a>.</li>
   <li><strong>Explicit consent (Law Art. 5/1 and 9):</strong> promotional notifications and the related international transfer, as described in the <a href="notification_consent.html">Notification Consent Statement</a>.</li>
@@ -110,11 +117,13 @@ PAGES["privacy_policy"] = {
 <p>We may also disclose data to public authorities when we are legally required to do so.</p>
 
 <h2>5. AI recommendations</h2>
-<p>Book and movie recommendations are generated by an AI model and may contain mistakes. They are suggestions only and have no legal or similarly significant effect on you. To prepare a recommendation we send the titles, authors and countries of books you have read, plus any request you type; we do not send your name, email address or user ID. You can send feedback or objections about recommendations to {{EMAIL}}.</p>
+<p>Book and movie recommendations presented as AI recommendations in the App are generated by an AI model and may contain mistakes. Books shown as “Editor’s pick” come from a list prepared by BookAtlas. Recommendations are suggestions only and have no legal or similarly significant effect on you. To prepare an AI recommendation we send the titles, authors and countries of books you have read, works recommended to you before, the genre selected in the Librarian, the country you ask recommendations for and any request you type; we do not send your name, email address or user ID. You can send feedback or objections about recommendations to {{EMAIL}}.</p>
 
 <h2>6. How long we keep it</h2>
-<p>We keep your data for as long as your account exists or until you ask us to delete it. Access and activity logs are kept for no more than 12 months. When you delete your account, your account details, book entries, reading list, goals, recommendation history and profile photo are deleted. Records we are legally required to keep, or that are needed to establish or defend a legal claim, are kept for the relevant statutory period and then deleted or anonymised. See <a href="account_deletion.html">Account Deletion</a>.</p>
-<p>The device token is deleted when you withdraw consent, sign out, delete your account or the token becomes invalid, or after 60 days without use. While your consent stands, the token is kept, together with that status, even if notifications are turned off on your phone. If your device is offline at that moment, deletion completes once it is back online and the App is opened again. Sending records are kept for 90 days and consent records for as long as you are a member. Records held by Google and Apple are subject to their own retention periods.</p>
+<p>We keep your data for as long as your account exists or until you ask us to delete it. Access and activity logs are kept for no more than 24 months. When you delete your account, your account details, book entries, reading list, goals, recommendation history and profile photo are deleted. Records we are legally required to keep, or that are needed to establish or defend a legal claim, are kept for the relevant statutory period and then deleted or anonymised. See <a href="account_deletion.html">Account Deletion</a>.</p>
+<p>App usage information is kept for as long as you are a member, for up to 36 months, and is deleted when you delete your account. It does not include the access, AI and search records we keep for security and daily limits; the period for access and activity logs above applies to those, and turning off measurement does not affect them. Total numbers that do not include your identity may be kept longer. In version 1.1.8 and later versions of the App you can turn off usage measurement at any time in Profile; doing so deletes your existing usage information, and we keep only your choice to turn it off.</p>
+<p>Records of the verification and password emails sent to you are kept by Resend for 30 days. Emails you send us are kept until your request is resolved and for as long as needed as evidence in a possible dispute; deleting your account does not delete them automatically.</p>
+<p>The device token is deleted when you withdraw consent, sign out, delete your account or the token becomes invalid, or after 270 days without use. While your consent stands, the token is kept, together with that status, even if notifications are turned off on your phone. If your device is offline at that moment, deletion completes once it is back online and the App is opened again. Sending records are kept for 3 years and consent records for as long as you are a member. Records held by Google and Apple are subject to their own retention periods.</p>
 
 <h2>7. Security</h2>
 <ul>
@@ -133,14 +142,19 @@ PAGES["privacy_policy"] = {
 <p>Under the Turkish Personal Data Protection Law No. 6698 you have the right to learn whether your data is processed, request information about it, learn the purpose of processing, know the third parties it is transferred to, request correction or deletion, object to results arising from solely automated analysis, and claim compensation for unlawful processing.</p>
 <p>If you are in the European Economic Area or the United Kingdom, you also have the right to access, rectify, erase and port your data, to restrict or object to processing, to withdraw consent at any time, and to lodge a complaint with your local data protection authority.</p>
 <p>To exercise your rights, write to {{WRITTEN_ROUTE}}{{EMAIL}} from the email address registered to your account. We respond within 30 days at the latest.</p>
+<p>You can object to our measuring your use of the App at any time in Profile or by writing to {{EMAIL}}; the App works the same way.</p>
 
-<h2>10. Changes</h2>
+<h2>10. This website</h2>
+<p>bookatlas.info is hosted on GitHub Pages (GitHub, Inc., USA). When you visit it, GitHub receives your IP address and standard request data to deliver the page. The website uses no cookies, no analytics and no advertising tools, and stores nothing on your device.</p>
+
+<h2>11. Changes</h2>
 <p>We may update this policy when our processing or the law changes. The current version is always published on this page, and we announce significant changes in the App.</p>
 """,
 }
 
 PAGES["terms_of_use"] = {
     "title": "Terms of Use",
+    "updated": "25 December 2026",
     "h1": "Terms of Use",
     "description": "The terms that govern your use of the BookAtlas mobile app.",
     "tr": "tr/kullanici-sozlesmesi.html",
@@ -159,7 +173,7 @@ PAGES["terms_of_use"] = {
   <li>You must be at least 13 years old. If you are under 18, you may use the App only with the consent of a parent or guardian.</li>
   <li>The information you provide must be accurate and your own.</li>
   <li>You are responsible for keeping your password confidential. Tell us promptly if you believe your account has been used without your permission.</li>
-  <li>Each user may create only one account, and the free trial can be used once per user.</li>
+  <li>Each user may create only one account.</li>
 </ul>
 
 <h2>4. Acceptable use</h2>
@@ -179,24 +193,26 @@ PAGES["terms_of_use"] = {
 
 <h2>6. AI recommendations</h2>
 <ul>
-  <li>Book and movie recommendations are generated by an AI model, are for information only and may contain mistakes. We do not guarantee the accuracy of a recommended title, author or description.</li>
+  <li>Books shown as “Editor’s pick” come from a list prepared in advance by BookAtlas; they are not AI recommendations generated for you and do not use credits.</li>
+  <li>Book and movie recommendations presented as AI recommendations are generated by an AI model, are for information only and may contain mistakes. We do not guarantee the accuracy of a recommended title, author or description.</li>
   <li>Recommendation features have daily usage limits, which differ between free and Premium accounts and are shown in the App.</li>
   <li>We may change these limits going forward to keep the service sustainable. For Premium members, less favourable changes apply from the end of the current subscription period.</li>
 </ul>
 
-<h2>7. Premium, free trial and payment</h2>
+<h2>7. Premium and payment</h2>
 <ul>
   <li>The core features of the App are free. Premium unlocks the additional features and higher usage limits described in the App.</li>
   <li>The price and period are shown by the App Store or Google Play at the time of purchase. Payments are taken by those stores; BookAtlas does not have access to your payment card details.</li>
   <li>Subscriptions renew automatically for the same period unless cancelled at least 24 hours before the end of the current period. You can cancel at any time in your store account settings; access continues until the end of the period you have paid for.</li>
   <li>Refund requests are handled by the store where you made the purchase, under its refund rules.</li>
-  <li>Free trials and campaigns are subject to the conditions announced in the App. A free trial is available once per user; when it ends, access ends automatically and no fee is charged. We may change campaign conditions going forward or end a campaign.</li>
+  <li>Version 1.1.8 and later versions of the App do not offer a free trial. A trial started in an earlier version continues on the same terms until its 7 days are over; access then ends automatically and no fee is charged. The trial is limited to once per user.</li>
+  <li>Campaigns are subject to the conditions announced in the App. We may change campaign conditions going forward or end a campaign.</li>
   <li>Deleting your account does not cancel a store subscription. You must cancel it separately in your store account settings.</li>
 </ul>
 <p>Nothing in these Terms limits the rights you have under consumer protection law.</p>
 
 <h2>8. Third-party content and services</h2>
-<p>Book details and cover images come from third-party sources such as Google Books and Open Library; movie posters come from OMDb. We do not guarantee that this information is complete or up to date. Third-party websites opened from the App are subject to their own terms.</p>
+<p>Book details and cover images come from third-party sources such as Google Books and Open Library; author country information comes from Wikidata; movie posters come from OMDb. We do not guarantee that this information is complete or up to date. Third-party websites opened from the App are subject to their own terms. If you hold rights in a book cover or book information shown in the App and object to its display, write to {{EMAIL}}; we will review your request and remove the content where required.</p>
 
 <h2>9. Intellectual property</h2>
 <p>The software, design, name, logo and all other elements of the App belong to BookAtlas and may not be copied, reproduced, distributed or used to create derivative works without written permission. Rights in book titles, cover images and movie posters belong to their respective owners.</p>
@@ -234,7 +250,7 @@ PAGES["terms_of_use"] = {
 
 PAGES["account_deletion"] = {
     "title": "Account Deletion",
-    "updated": "23 December 2026",
+    "updated": "25 December 2026",
     "h1": "Account Deletion",
     "description": "How to delete your BookAtlas account and data.",
     "tr": "tr/hesap-silme.html",
@@ -250,7 +266,7 @@ PAGES["account_deletion"] = {
 </ol>
 
 <h2>Option 2: By email</h2>
-<p>If you cannot access the App, send an email with the subject “BookAtlas Account Deletion Request” to {{EMAIL}} from the email address registered to your account, stating that address and your full name. Requests are processed within 7 business days after we verify your identity.</p>
+<p>If you cannot access the App or your profile (for example, because you have not accepted the updated consent), send an email with the subject “BookAtlas Account Deletion Request” to {{EMAIL}} from the email address registered to your account, stating that address and your full name. Requests are processed within 7 business days after we verify your identity.</p>
 
 <h2>What is deleted</h2>
 <p>When your account is deleted, the following are removed permanently and cannot be restored:</p>
@@ -261,6 +277,7 @@ PAGES["account_deletion"] = {
   <li>your AI book and movie recommendation history;</li>
   <li>your statistics and sharing records;</li>
   <li>your Premium membership record;</li>
+  <li>your app usage information and your usage measurement setting;</li>
   <li>your notification token, notification consent records and records of notifications sent to you.</li>
 </ul>
 <p>You do not need to delete your account to stop notifications; turn them off in Profile.</p>
@@ -295,7 +312,7 @@ PAGES["notification_consent"] = {
 
 PAGES["explicit_consent"] = {
     "title": "Explicit Consent Statement",
-    "updated": "23 December 2026",
+    "updated": "25 December 2026",
     "h1": "Explicit Consent Statement",
     "description": "Consent to the transfer of BookAtlas members' personal data to service providers outside Türkiye.",
     "tr": "tr/acik-riza-beyani.html",
@@ -303,7 +320,7 @@ PAGES["explicit_consent"] = {
 <p>I have read the <a href="privacy_policy.html">Privacy Policy</a> and have been informed about how my personal data is processed.</p>
 
 <div class="box">
-  <p>Under Article 9 of the Turkish Personal Data Protection Law No. 6698, I consent to the transfer of my account and profile details, book entries, reading list, reading goals, recommendation history and subscription details by the data controller {{CONTROLLER}} to the service providers listed below, whose servers are located outside Türkiye, solely for the purposes described in the Privacy Policy.</p>
+  <p>Under Article 9 of the Turkish Personal Data Protection Law No. 6698, I consent to the transfer of my account and profile details, book entries, reading list, reading goals, recommendation history, the requests I write to the AI assistant and the book genre I select, my book search queries, subscription details, session and access logs, daily feature usage counts, my app usage information (unless I turn off usage measurement), my support correspondence, device information for membership checks and the barcode scanner, and the other data listed in the table below by the data controller {{CONTROLLER}} to the service providers listed below, whose servers are located outside Türkiye, solely for the purposes described in the Privacy Policy.</p>
 </div>
 
 <h2>Service providers</h2>
